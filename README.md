@@ -896,6 +896,49 @@ https://github.com は自動的にクリック可能なリンクになる。
 
 ---
 
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "ユーザー" as User
+
+rectangle "X (旧Twitter) システム" {
+    
+    ' ポスト関連のユースケース
+    usecase "ポスト（投稿）する" as Post
+    usecase "メディア（画像/動画）を添付する" as AttachMedia
+    usecase "ハッシュタグを追加する" as AddHashtag
+    
+    ' フォロー関連のユースケース
+    usecase "他のユーザーをフォローする" as Follow
+    usecase "フォローを解除する" as Unfollow
+    usecase "ユーザーを検索する" as SearchUser
+    usecase "プロフィールを閲覧する" as ViewProfile
+    
+    ' その他の基本操作
+    usecase "タイムラインを閲覧する" as ViewTimeline
+    usecase "ポストに「いいね」する" as Like
+    usecase "リポストする" as Repost
+}
+
+' アクターとユースケースの関連付け
+User --> Post
+User --> Follow
+User --> Unfollow
+User --> SearchUser
+User --> ViewTimeline
+User --> Like
+User --> Repost
+
+' ユースケース間の関係 (包含・拡張)
+Post <.. AttachMedia : <<extend>>
+Post <.. AddHashtag : <<extend>>
+
+Follow ..> ViewProfile : <<include>>
+ViewProfile <.. SearchUser : <<extend>>
+
+@enduml
+
 ## まとめ
 
 | # | 機能 | 利用可能場所 | 記法 |
