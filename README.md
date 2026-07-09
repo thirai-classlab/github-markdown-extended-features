@@ -895,7 +895,7 @@ https://github.com は自動的にクリック可能なリンクになる。
 ```
 
 ---
-
+```plantuml
 @startuml
 left to right direction
 skinparam packageStyle rectangle
@@ -938,7 +938,7 @@ Follow ..> ViewProfile : <<include>>
 ViewProfile <.. SearchUser : <<extend>>
 
 @enduml
-
+```
 ## まとめ
 
 | # | 機能 | 利用可能場所 | 記法 |
